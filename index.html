@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CPU Scheduling Simulator</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #eef2ff, #dbeafe);
+      padding: 30px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 1200px;
+      margin: auto;
+    }
+    .header {
+      background: white;
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+      margin-bottom: 25px;
+      text-align: center;
+    }
+    .header h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 20px;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .card h2 {
+      margin-bottom: 15px;
+      font-size: 22px;
+    }
+    label {
+      display: block;
+      margin: 12px 0 6px;
+      font-weight: bold;
+    }
+    input, select, button {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      margin-bottom: 10px;
+    }
+    button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    button:hover { background: #1d4ed8; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+    th, td {
+      padding: 12px;
+      text-align: center;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    th { background: #f3f4f6; }
+    .gantt {
+      display: flex;
+      margin-top: 20px;
+      overflow-x: auto;
+    }
+    .block {
+      padding: 15px 25px;
+      margin-right: 4px;
+      background: #60a5fa;
+      color: white;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    @media (max-width: 768px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>CPU Scheduling Simulation</h1>
+      <p>Modern UI redesign with same scheduling workflow</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>Input Panel</h2>
+        <label>Algorithm</label>
+        <select>
+          <option>FCFS</option>
+          <option>SJF</option>
+          <option>Round Robin</option>
+          <option>Priority</option>
+        </select>
+
+        <label>Process ID</label>
+        <input type="text" placeholder="Enter process name" />
+
+        <label>Burst Time</label>
+        <input type="number" placeholder="Enter burst time" />
+
+        <label>Arrival Time</label>
+        <input type="number" placeholder="Enter arrival time" />
+
+        <button>Add Process</button>
+        <button>Run Simulation</button>
+      </div>
+
+      <div class="card">
+        <h2>Process Table</h2>
+        <table>
+          <tr>
+            <th>PID</th>
+            <th>AT</th>
+            <th>BT</th>
+            <th>WT</th>
+            <th>TAT</th>
+          </tr>
+          <tr>
+            <td>P1</td>
+            <td>0</td>
+            <td>5</td>
+            <td>0</td>
+            <td>5</td>
+          </tr>
+          <tr>
+            <td>P2</td>
+            <td>1</td>
+            <td>3</td>
+            <td>4</td>
+            <td>7</td>
+          </tr>
+        </table>
+
+        <h2 style="margin-top:20px;">Gantt Chart</h2>
+        <div class="gantt">
+          <div class="block">P1</div>
+          <div class="block">P2</div>
+          <div class="block">P3</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
